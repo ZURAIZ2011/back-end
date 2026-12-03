@@ -1,0 +1,15 @@
+{
+  "name": "js-back_end",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Muhammadd Zuraiz",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "start"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
