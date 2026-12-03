@@ -3,22 +3,27 @@ const app = express()
 const port = 3000
 
 
-app.get('/student', (req, res) => {
-   
+
+
+// params 
+app.get('/student/:id', (req, res) => {
+       console.log(req.params.id);
+       
   
 })
 
 
+
+// method 
 app.get('/about', (req, res) => {
   console.log(req.method);
  
 })
 
 
+// url   : file name     /contact
 app.get('/contact', (req, res) => {
-   
   console.log( req.url);
-  
 })
 
 
