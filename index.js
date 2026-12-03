@@ -6,7 +6,7 @@ const port = 3000
 
 
 // params 
-app.get('/student/:id', (req, res) => {
+app.get('git ', (req, res) => {
        console.log(req.params.id);
        
   
