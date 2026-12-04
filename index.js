@@ -58,11 +58,9 @@ app.get("/students/:id" , (req , res) => {
      for(let i = 0 ; i<= array.length - 1 ; i++){
       let id = array[i].id
       if(id == param){
-      res.json(array[i]);
+      res.json(array[param]);
     
-}  else{
-  res.send("error")
-}
+}  
 }
 
 
