@@ -44,18 +44,9 @@ let array = [
 
 
 
-
-
-
-
-
-
-
-
-
 app.get("/students/:id" , (req , res) => {
   let param = req.params.id
-  
+
      for(let i = 0 ; i<= array.length - 1 ; i++){
       let id = array[i].id
       if(id == param){
@@ -63,8 +54,38 @@ app.get("/students/:id" , (req , res) => {
     
 }  
 }
+})
 
 
+
+
+// array new method  is find()
+
+
+// with id 
+app.get("/worker/:id" , (req , res)   => {
+
+let params_id = req.params.name
+
+let std = array.find(function(s){
+return  s.id === params_id
+})
+   return res.json(std)
+
+})
+
+
+
+// with name 
+app.get("/worker/:name" , (req , res) => {
+
+  let params_name = req.params.name
+
+  let std_name = array.find(function(std_name) {
+
+    return std_name.name === params_name
+  })
+  return res.json(std_name)
 })
 
 
@@ -73,26 +94,43 @@ app.get("/students/:id" , (req , res) => {
 
 
 
-// params 
-app.get('git ', (req, res) => {
-  console.log(req.params.id);
-
-
-})
 
 
 
-// method 
-app.get('/about', (req, res) => {
-  console.log(req.method);
-
-})
 
 
-// url   : file name     /contact
-app.get('/contact', (req, res) => {
-  console.log(req.url);
-})
+
+
+
+
+
+
+
+
+
+
+// request methods 
+
+// // params 
+// app.get('git ', (req, res) => {
+//   console.log(req.params.id);
+
+
+// })
+
+
+
+// // method 
+// app.get('/about', (req, res) => {
+//   console.log(req.method);
+
+// })
+
+
+// // url   : file name     /contact
+// app.get('/contact', (req, res) => {
+//   console.log(req.url);
+// })
 
 
 app.listen(port, () => {
