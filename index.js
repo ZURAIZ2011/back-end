@@ -55,6 +55,7 @@ let array = [
 
 app.get("/students/:id" , (req , res) => {
   let param = req.params.id
+  
      for(let i = 0 ; i<= array.length - 1 ; i++){
       let id = array[i].id
       if(id == param){
