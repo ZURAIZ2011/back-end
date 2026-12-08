@@ -1,27 +1,8 @@
-import express from "express"
+import express from 'express'
 const app = express()
 const port = 3000
 
-
-
-
-// obj is treated as data base 
-
-let obj = {
-  name: "hamza",
-  age: 30,
-  course: "web development",
-  year: 2026
-}
-
-// response methods : 
-app.get("/student", (req, res) => {
-  // let std_name = req.params.name
-  // res.send(`student name is   ${std_name}`) 
-  res.json(obj)
-})
-
-
+app.use(express.json())
 
 
 let array = [
@@ -43,18 +24,31 @@ let array = [
 ]
 
 
-
-app.get("/students/:id" , (req , res) => {
-  let param = req.params.id
-
-     for(let i = 0 ; i<= array.length - 1 ; i++){
-      let id = array[i].id
-      if(id == param){
-      res.json(array[param]);
-    
-}  
-}
+// response methods : 
+app.get("/student", (req, res) => {
+  // let std_name = req.params.name
+  // res.send(`student name is   ${std_name}`) 
+  res.json(array)
 })
+
+
+
+
+
+
+
+
+// app.get("/students/:id" , (req , res) => {
+//   let param = req.params.id
+
+//      for(let i = 0 ; i<= array.length - 1 ; i++){
+//       let id = array[i].id
+//       if(id == param){
+//       res.json(array[param]);
+    
+// }  
+// }
+// })
 
 
 
@@ -62,36 +56,55 @@ app.get("/students/:id" , (req , res) => {
 // array new method  is find()
 
 
-// with id 
-app.get("/worker/:id" , (req , res)   => {
+// // with id 
+// app.get("/worker/:id" , (req , res)   => {
 
-let params_id = req.params.name
+// let params_id = req.params.name
 
-let std = array.find(function(s){
-return  s.id === params_id
+// let std = array.find(function(s){
+// return  s.id === params_id
+// })
+//    return res.json(std)
+
+// })
+
+
+
+// // with name 
+// app.get("/worker/:name" , (req , res) => {
+
+//   let params_name = req.params.name
+
+//   let std_name = array.find(function(std_name) {
+
+//     return std_name.name === params_name
+//   })
+//   return res.json(std_name)
+// })
+
+
+
+// post method 
+app.post("/clients" , (req , res) => {
+  array.push(req.body)
+  res.json(array)
 })
-   return res.json(std)
-
-})
 
 
 
-// with name 
-app.get("/worker/:name" , (req , res) => {
 
-  let params_name = req.params.name
-
-  let std_name = array.find(function(std_name) {
-
-    return std_name.name === params_name
+// put method 
+app.put("/worker/:id" , (req , res) => {
+  let params_id = number(req.params.id)
+  let std = array.find(function(s){
+    return s.id === params_id
   })
-  return res.json(std_name)
+  std.name = req.body.name
+  std.age = req.body.age
+  std.id = req.body.id
+
+  res.json(array)
 })
-
-
-
-
-
 
 
 
