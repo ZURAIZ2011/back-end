@@ -24,12 +24,12 @@ let array = [
 ]
 
 
-// response methods : 
-app.get("/student", (req, res) => {
-  // let std_name = req.params.name
-  // res.send(`student name is   ${std_name}`) 
-  res.json(array)
-})
+// // response methods : 
+// app.get("/student", (req, res) => {
+//   // let std_name = req.params.name
+//   // res.send(`student name is   ${std_name}`) 
+//   res.json(array)
+// })
 
 
 
@@ -84,6 +84,13 @@ app.get("/student", (req, res) => {
 
 
 
+
+app.get("/student" , (req , res) =>{
+  res.json(array)
+})
+
+
+
 // post method 
 app.post("/clients" , (req , res) => {
   array.push(req.body)
@@ -119,7 +126,15 @@ app.patch("/work" , (req , res) => {
 })
 
 
+// delete method 
+app.delete("/player/:id" , (req , res) => {
+  let param_id = req.params.id
 
+  array = array.filter(function(s){
+    return s.id !== param_id
+  })
+  res.json(array)
+})
 
 
 
