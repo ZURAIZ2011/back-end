@@ -95,7 +95,7 @@ app.post("/clients" , (req , res) => {
 
 // put method 
 app.put("/worker/:id" , (req , res) => {
-  let params_id = number(req.params.id)
+  let params_id = Number(req.params.id)
   let std = array.find(function(s){
     return s.id === params_id
   })
@@ -107,6 +107,16 @@ app.put("/worker/:id" , (req , res) => {
 })
 
 
+
+
+// PATCH METHOD 
+app.patch("/work" , (req , res) => {
+  let params_id = Number(req.params.id)
+  let std = array.find(function(s){
+    return s.id === params_id
+  })
+
+})
 
 
 
