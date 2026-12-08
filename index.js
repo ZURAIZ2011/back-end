@@ -128,7 +128,7 @@ app.patch("/work" , (req , res) => {
 
 // delete method 
 app.delete("/player/:id" , (req , res) => {
-  let param_id = req.params.id
+  let param_id = Number(req.params.id)
 
   array = array.filter(function(s){
     return s.id !== param_id
